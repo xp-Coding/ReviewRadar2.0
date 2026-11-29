@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --surface-bg: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --surface-border: #E2E8F0;
+    --brand-accent: #4F46E5;
+    --scrollbar-track: #F1F5F9;
+    --scrollbar-thumb: #CBD5E1;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]),
+  .dark {
+    color-scheme: dark;
+    --surface-bg: #090D16;
+    --surface-card: #0F172A;
+    --surface-border: #1E293B;
+    --brand-accent: #818CF8;
+    --scrollbar-track: #0F172A;
+    --scrollbar-thumb: #334155;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  html {
+    accent-color: var(--brand-accent);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Native top-layer modal scroll containment (modern-web-guidance: dialog) */
+  dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(92vw, 48rem);
+    max-height: 90dvh;
+  }
+
+  dialog::backdrop {
+    background: rgba(9, 13, 22, 0.55);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 9999px;
+    }
+  }
+}
+
+@layer components {
+  /* Modern SaaS Card */
+  .saas-card {
+    @apply bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 rounded-xl shadow-saas-sm transition-colors duration-150;
+  }
+
+  .saas-card-interactive {
+    @apply saas-card hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-saas transition-all duration-150;
+  }
+
+  /* Modern SaaS Inputs & Selects */
+  .saas-input {
+    @apply w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 text-sm rounded-lg placeholder-slate-400 dark:placeholder-slate-500 shadow-saas-xs transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 dark:focus:border-indigo-400;
+  }
+
+  .saas-select {
+    @apply px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 text-xs font-medium rounded-lg shadow-saas-xs transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 cursor-pointer;
+  }
+
+  /* Responsive Table Wrapper */
+  .saas-table-wrap {
+    container-type: inline-size;
+    @apply w-full overflow-x-auto;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Stylesheet for Executive Reports */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  aside, nav, .no-print, header, button {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .saas-card, .print-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+    margin-bottom: 16px !important;
+  }
+
+  .recharts-responsive-container {
+    width: 100% !important;
+  }
+}
