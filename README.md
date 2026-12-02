@@ -1,8 +1,8 @@
 # ReviewRadar 2.0
 
-> **Turn app store reviews into product clarity.**
+> **Turn real Play Store & App Store reviews into product clarity.**
 >
-> A modern SaaS customer feedback & product intelligence platform built for mobile product teams, QA engineers, support leads, and founders—running **100% client-side** in the browser with zero backend required.
+> A full-stack **MERN SaaS** platform (**MongoDB Atlas, Express 4, React 19, Node.js**) for scraping real user reviews from Google Play Store and Apple App Store URLs, automatically registering app metadata, preventing duplicate reviews & alerts, raising critical/quick-fix alerts automatically, triaging support replies, and exporting sprint reports—with **zero `localStorage`** and **zero pre-seeded mock data**.
 
 ---
 
@@ -11,37 +11,33 @@
 1. [What Is ReviewRadar 2.0?](#what-is-reviewradar-20)
 2. [Key Highlights & Capabilities](#key-highlights--capabilities)
 3. [Quick Start Guide (For Beginners & Developers)](#quick-start-guide-for-beginners--developers)
-4. [Global Navigation & Workspace Shell](#global-navigation--workspace-shell)
+4. [First-Visit Registration & Global Workspace Shell](#first-visit-registration--global-workspace-shell)
 5. [Page-by-Page & Tab-by-Tab User Guide](#page-by-page--tab-by-tab-user-guide)
-   - [1. Landing Page (`/`)](#1-landing-page-)
+   - [1. Public SaaS Landing Page (`/`)](#1-public-saas-landing-page-)
    - [2. Dashboard Overview (`/dashboard`)](#2-dashboard-overview-dashboard)
    - [3. Alerts & Threshold Rules (`/alerts`)](#3-alerts--threshold-rules-alerts)
-   - [4. App Portfolio & Benchmarking (`/apps`)](#4-app-portfolio--benchmarking-apps)
-   - [5. Review Collection & CSV/JSON Import (`/collection`)](#5-review-collection--csvjson-import-collection)
+   - [4. App Portfolio & Auto-Metadata Registration (`/apps`)](#4-app-portfolio--auto-metadata-registration-apps)
+   - [5. Live Review Scraper & CSV/JSON Import (`/collection`)](#5-live-review-scraper--csvjson-import-collection)
    - [6. Review Explorer & Support Triage (`/reviews`)](#6-review-explorer--support-triage-reviews)
    - [7. Complaint Analysis & Feature Roadmap (`/analysis`)](#7-complaint-analysis--feature-roadmap-analysis)
    - [8. Executive Reports & Sprint Briefs (`/reports`)](#8-executive-reports--sprint-briefs-reports)
    - [9. Workspace Settings (`/settings`)](#9-workspace-settings-settings)
-6. [How It Works Under the Hood (Developer Guide)](#how-it-works-under-the-hood-developer-guide)
-7. [Project Directory Structure](#project-directory-structure)
-8. [Technology Stack](#technology-stack)
-9. [Demo Mode & Data Transparency](#demo-mode--data-transparency)
+6. [How It Works Under the Hood (Developer & API Guide)](#how-it-works-under-the-hood-developer--api-guide)
+7. [Project Directory Structure (MERN Monorepo)](#project-directory-structure-mern-monorepo)
+8. [Technology Stack & Documentation PDF](#technology-stack--documentation-pdf)
 
 ---
 
 ## What Is ReviewRadar 2.0?
 
-Mobile app teams receive hundreds of reviews across the **Google Play Store** and **Apple App Store**, but raw star ratings rarely explain *why* users are churning or *which* release introduced a crash.
+Mobile app teams receive continuous streams of feedback across the **Google Play Store** and **Apple App Store**, but aggregate star ratings rarely explain *why* users are churning or *which* specific app function or version needs fixing right away.
 
-**ReviewRadar 2.0** solves this by turning raw user reviews into structured product intelligence:
-- **Monitor** review velocity, star distributions, and sentiment health across multiple apps and versions.
-- **Detect** recurring complaint clusters (crashes, billing disputes, login loops, battery drain, sync drops) automatically using on-device keyword classification.
-- **Triage** feedback in an interactive inbox with workflow statuses, internal QA notes, custom tags, bulk actions, and one-click support reply drafts.
-- **Import & Simulate** new reviews directly in the browser—either via the simulated ingestion pipeline or by uploading your own `.csv` / `.json` review exports.
-- **Alert & Prioritize** using live watchlist threshold rules and an interactive feature-request roadmap board.
-- **Export** clean CSVs, JSON datasets, Markdown sprint briefs, and print-ready PDF executive dossiers.
-
-Everything persists locally in your browser's `localStorage`, pre-loaded with **110 realistic sample reviews** across **3 mobile apps** (`FitPulse`, `CashFlow`, and `ZenTask`), so any client, stakeholder, or beginner developer can test every feature immediately after starting the app.
+**ReviewRadar 2.0** solves this by turning real scraped app store reviews into structured product intelligence:
+- **Start Clean (No Mock Seed Data):** Your MongoDB database starts empty—ready for real apps and real user reviews with zero `localStorage` dependency.
+- **URL-Only App Registration:** Select **Google Play** or **Apple App Store** and paste the app listing URL—**App Name**, **Current Version**, and **Category** are fetched automatically from the store.
+- **Scrape Real Store Reviews:** Collect live customer reviews using flexible collection modes (*Target Maximum Count*, *Reviews From Last N Days*, or *All Retrievable Reviews*), backed by unique MongoDB deduplication (`dedupKey`).
+- **Auto-Alert on Critical Issues & Broken App Functions:** Right after collecting reviews, the backend analyzes the feedback and raises non-duplicate alerts for critical health drops or specific app modules that need urgent fixing.
+- **Triage & Respond:** Filter across 10 facets, track workflow statuses (`New → Triaged → In Progress → Resolved`), attach internal QA notes/tags, draft tailored support replies in one click, and export CSV/JSON/Markdown/PDF deliverables.
 
 ---
 
@@ -49,24 +45,26 @@ Everything persists locally in your browser's `localStorage`, pre-loaded with **
 
 | Capability | Description |
 | :--- | :--- |
-| **Modern SaaS Interface** | Crisp slate-and-indigo design system with `Inter`, `Plus Jakarta Sans`, and `JetBrains Mono` (`tabular-nums`), subtle shadows, and translucent sticky headers. |
-| **System / Light / Dark Mode** | Tri-state theme preference (`System Default`, `Light`, `Dark`) with zero-flash initial load and automatic OS theme sync. |
-| **Global Command Palette (`Ctrl+K` / `Cmd+K`)** | Instant keyboard navigation across pages, tracked apps, matching reviews, and quick actions. |
-| **Live Watchlist Alert Engine** | Custom threshold rules evaluated in real time against your active review dataset. |
-| **CSV & JSON Review Importer** | Upload or paste custom reviews with live auto-classification preview before importing. |
-| **Support Triage & Reply Drafter** | Track review resolution (`New` → `Triaged` → `In Progress` → `Resolved`) and generate tailored customer replies. |
-| **App Benchmarking & Version Health** | Compare apps side by side and spot which app build (`v4.2.0`, `v3.5.2`, etc.) triggered regressions. |
-| **Multi-Format Exports** | RFC 4180 CSVs, raw JSON, one-click Markdown sprint briefs, and print-optimized PDF reports. |
+| **Pure Full-Stack MERN + MongoDB Atlas** | 100% database-backed state across 7 Mongoose collections (`users`, `appmodels`, `reviews`, `collectionjobs`, `alertrules`, `featurerequests`, `settings`) with zero browser `localStorage`. |
+| **First-Visit Auth Gate (`HTTP-Only` Cookie)** | Prompts new visitors once for **Name**, **Email**, and **Password** when launching the dashboard; subsequent visits authenticate automatically via cookie without re-registering. |
+| **Auto-Metadata Store Lookup** | Simply pick **Google Play** or **Apple App Store** and paste the app URL—`Name`, `Current Version`, and `Category` populate automatically (`POST /api/apps/lookup`). |
+| **Live Play Store & App Store Scraper** | Fetches actual customer reviews via `google-play-scraper` (Google Play) and Apple iTunes RSS / App Store page fallback (Apple App Store). |
+| **Strict Duplicate Prevention** | Deterministic `dedupKey` unique indexes on both `Review` and `AlertRule` ensure repeat scrapes never insert duplicate reviews or duplicate alerts. |
+| **Auto-Detected Critical & Function Alerts** | Automatically creates non-duplicate `critical_surge` and `function_hotspot` alerts with **Action Needed** quick-fix guidance right after scraping or importing. |
+| **System / Light / Dark Mode** | Tri-state theme preference (`System Default`, `Light`, `Dark`) persisted directly in MongoDB `Settings`. |
+| **Global Command Palette (`Ctrl+K` / `Cmd+K`)** | Instant keyboard jump across all 8 workspace pages, quick actions, tracked apps, and live review headlines. |
+| **Multi-Format Executive Exports** | Download RFC 4180 CSVs, raw JSON, one-click Markdown sprint briefs, or print-ready PDF reports. |
 
 ---
 
 ## Quick Start Guide (For Beginners & Developers)
 
 ### 1. Prerequisites
-Make sure you have the following installed on your machine:
+Make sure you have installed:
 - **Node.js**: `v18.0.0` or newer (`v20+` recommended) — [Download Node.js](https://nodejs.org/)
-- **npm**: `v9.0.0` or newer (bundled automatically with Node.js)
+- **npm**: `v9.0.0` or newer (bundled with Node.js)
 - **Git**: For cloning the repository — [Download Git](https://git-scm.com/)
+- **MongoDB**: A running **MongoDB Atlas** cluster URI (recommended) or local MongoDB instance.
 
 ### 2. Clone the Repository
 ```bash
@@ -74,319 +72,222 @@ git clone https://github.com/xp-Coding/ReviewRadar2.0.git
 cd ReviewRadar2.0
 ```
 
-### 3. Install Dependencies
+### 3. Install Dependencies (Root, Backend & Frontend)
 ```bash
-npm install
+npm run install:all
 ```
 
-### 4. Start the Development Server
+### 4. Configure Environment Variables
+Copy the example environment files in both folders:
 ```bash
-npm run dev
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
-Open the URL printed in your terminal (typically `http://localhost:5173`) in any modern browser.
+Open `backend/.env` and set your MongoDB URI and frontend origin:
+```env
+PORT=5000
+MONGO_URI=your_mongodb_atlas_or_local_connection_string
+CLIENT_URL=http://localhost:5173
+```
+*(Note: Keep `backend/.env` private and never commit real database credentials to version control.)*
 
-### 5. Useful NPM Scripts
+### 5. Run Backend & Frontend
+Start the Express + MongoDB backend in Terminal 1:
+```bash
+npm run dev:backend
+```
+Start the React + Vite frontend in Terminal 2:
+```bash
+npm run dev:frontend
+```
+Open `http://localhost:5173` in your browser, click **Launch Dashboard**, complete the one-time registration form (`Name`, `Email`, `Password`), and start tracking apps!
+
+### 6. Root Workspace Scripts
 | Command | Purpose |
 | :--- | :--- |
-| `npm run dev` | Starts the Vite hot-reloading development server. |
-| `npm run build` | Builds the optimized production bundle into `dist/`. |
-| `npm run preview` | Serves the production `dist/` build locally for final testing. |
-| `npm run lint` | Runs `oxlint` across `src/` to check code quality and React hook rules. |
+| `npm run install:all` | Installs dependencies inside both `frontend/` and `backend/`. |
+| `npm run dev:backend` | Starts the Express REST API (`http://localhost:5000/api`) with `node --watch`. |
+| `npm run start:backend` | Runs the production backend server (`node src/server.js`). |
+| `npm run dev:frontend` | Starts the Vite React dev server (`http://localhost:5173`) proxying `/api` to `:5000`. |
+| `npm run build` | Builds the optimized production bundle into `frontend/dist/`. |
+| `npm run lint` | Runs `oxlint` static checks across `frontend/src/`. |
 
 ---
 
-## Global Navigation & Workspace Shell
+## First-Visit Registration & Global Workspace Shell
 
-Once you enter the application workspace (any route other than `/`), you interact with a persistent SaaS shell defined in `src/components/layout/AppLayout.jsx`:
+### One-Time Onboarding Gate (`frontend/src/components/auth/AuthModal.jsx`)
+- **First Visit:** When entering `/dashboard` (or any workspace route) without an active session cookie, a clean modal asks for **Full Name**, **Email**, and **Password** (`POST /api/auth/register`).
+- **Returning Visits:** The server sets an `HTTP-only` session cookie (`reviewradar_uid`), so subsequent visits verify `GET /api/auth/me` automatically and load directly into your workspace.
+- **Sign Out & Switch Account:** Available from the Top Navigation Profile Menu (`POST /api/auth/logout`).
 
-### Left Sidebar (`src/components/layout/Sidebar.jsx`)
-- **Brand Logo (`ReviewRadar PRO`)**: Clicking the brand header returns you to the public Landing Page (`/`).
-- **Overview Group**:
-  - **Dashboard** (`/dashboard`) — Main KPI overview, charts, recent reviews, and tracked apps.
-  - **Alerts & Rules** (`/alerts`) — Threshold watchlist rules with a live red badge showing how many unacknowledged alerts are currently triggered.
-- **Intelligence Group**:
-  - **App Portfolio** (`/apps`) — Manage, edit, add, remove, and compare tracked apps.
-  - **Collection & Import** (`/collection`) — Run simulated crawls or upload custom CSV/JSON review files.
-  - **Review Explorer** (`/reviews`) — Search, filter, bulk-triage, tag, and draft replies for individual reviews.
-  - **Complaint Analysis** (`/analysis`) — Inspect recurring bug clusters, category breakdowns, keyword trends, version regressions, and the feature roadmap.
-  - **Reports & Exports** (`/reports`) — Export CSV, JSON, Markdown briefs, or print PDF reports.
-- **Workspace Group**:
-  - **Settings** (`/settings`) — Configure profile identity, appearance mode, analytical defaults, and reset local demo data.
-- **Local Dataset Quota Card**: Displays the current review count in `localStorage` (e.g., `110 / 500`) and total tracked apps.
-- **Collapse Sidebar Button**: Toggles the sidebar between full width (`256px`) and icon-only rail mode (`72px`) on desktop, or opens as a slide-over drawer on mobile viewports.
-
-### Top Navigation Bar (`src/components/layout/TopNav.jsx`)
-- **Page Breadcrumb & Title**: Dynamically displays the active workspace route title.
-- **Command Search Trigger (`Search or jump to... ⌘K`)**: Opens the global Command Palette (`Ctrl+K` on Windows/Linux, `Cmd+K` on macOS) to jump to any page, app, action, or search reviews inline.
-- **`+ Ingest Reviews` Button**: Quick shortcut straight to `/collection`.
-- **Theme Toggle Button (Sun/Moon)**: Switches between Light and Dark modes (automatically reverting to System mode when matching your OS preference).
-- **Notifications Bell**: Displays active triggered watchlist alerts from `/alerts` with one-click navigation to inspect them.
-- **Profile Menu**: Shows your configured name, email, and initials, with quick links to **Workspace Settings**, **Product Landing Page**, and **Reset Demo Data** (opens a confirmation modal before clearing `localStorage`).
+### Persistent SaaS Layout (`frontend/src/components/layout/AppLayout.jsx`)
+- **Left Sidebar (`Sidebar.jsx`):**
+  - **Brand Logo (`ReviewRadar PRO`):** Returns to the Landing Page (`/`).
+  - **Overview:** `Dashboard` (`/dashboard`) and `Alerts & Rules` (`/alerts`, showing a live unacknowledged alert badge count).
+  - **Intelligence:** `App Portfolio` (`/apps`), `Collection Hub` (`/collection`), `Review Explorer` (`/reviews`), `Complaint Analysis` (`/analysis`), and `Reports & Exports` (`/reports`).
+  - **Workspace:** `Settings` (`/settings`), plus a collapsible desktop rail toggle (`256px` ↔ `72px`) and mobile slide-over drawer.
+- **Top Navigation Bar (`TopNav.jsx`):**
+  - Dynamic breadcrumb title, **`⌘K` Command Search**, **`+ Collect Reviews`** shortcut, **Theme Toggle** (Sun/Moon), **Triggered Alerts Bell Popover**, and **Profile Menu** (*Workspace Settings*, *Landing Page*, *Clear Workspace Data*, *Sign Out*).
+- **Command Palette (`CommandPalette.jsx`):**
+  - Press `Ctrl+K` (Windows/Linux) or `Cmd+K` (macOS) anywhere inside the workspace to jump to any page, toggle theme, open negative reviews, or jump straight to a tracked app or matching review headline.
 
 ---
 
 ## Page-by-Page & Tab-by-Tab User Guide
 
-### 1. Landing Page (`/`)
-**File:** `src/pages/LandingPage.jsx`
-
-The public product showcase introduces ReviewRadar 2.0 to clients and first-time visitors:
-- **Sticky Navbar**: Quick anchor links (`Features`, `Workflow`), direct workspace links (`Explorer`, `Clusters`), theme toggle, and **`Open Workspace`** CTA.
-- **Hero Section**: Headline, value proposition, dual CTAs (**`Launch Dashboard`** → `/dashboard`, **`Import or Simulate Data`** → `/collection`), and an interactive **Live Workspace Preview Card** showing FitPulse `4.2 / 5` satisfaction, sentiment split bar, a live cluster alert (`CSV Export Crash`), and an **`Inspect Clusters`** link (`/analysis`).
-- **Metrics Strip**: Highlights `110+` seeded reviews, `8` complaint categories, `100%` on-device intelligence, and `CSV / MD` sprint exports.
-- **Platform Capabilities Bento Grid (`#features`)**: 6 feature cards linking directly into the workspace.
-- **4-Step Workflow (`#how-it-works`) & CTA Banner**: Walks users through *Connect Applications → Ingest or Import Reviews → Triage & Draft Replies → Ship Roadmap Fixes*, followed by a footer linking to every route in the app.
+### 1. Public SaaS Landing Page (`/`)
+**File:** `frontend/src/pages/LandingPage.jsx`
+- **Navbar:** Links to `#features`, `#how-it-works` (*Workflow*), `/reviews` (*Explorer*), `/analysis` (*Clusters*), theme toggle, and **`Launch Dashboard`**.
+- **Hero & Preview Card:** Highlights live Google Play & Apple App Store review scraping, primary CTAs (**`Scrape Store Reviews`** → `/collection`, **`Launch Dashboard`** → `/dashboard`), a metrics strip (`2 Stores`, `8 Domains`, `0 Dups`, `CSV / MD`), a 6-card Bento capability grid, a 4-step workflow breakdown, and a full footer linking every workspace route.
 
 ---
 
 ### 2. Dashboard Overview (`/dashboard`)
-**File:** `src/pages/DashboardPage.jsx`
-
-Your real-time executive command center:
-- **Header Filters**:
-  - **Application Selector**: Scope the entire dashboard to `All Applications` or a single app.
-  - **Time Window Selector**: Filter by `Last 10 days`, `Last 30 days`, `Last 90 days`, or `All time`. Relative windows anchor to the latest review date in your dataset so time-slice previews always return accurate data.
-  - **`Reset` Button**: Restores filters to `All Applications` and `Last 90 days`.
-- **Active Watchlist Alert Banner**: Appears automatically whenever any enabled alert rule is triggered and unacknowledged, with an **`Inspect Alerts`** button linking to `/alerts`.
-- **4 KPI Metric Cards**:
-  1. **Total Reviews**: Filtered review count and positive sentiment percentage badge.
-  2. **Average Rating**: Mean score out of `5.0` and count of 5-star reviews.
-  3. **Negative Reviews**: Count and percentage of negative reviews.
-  4. **Detected Issues**: Count of negative/crash/billing issues plus how many have been marked `Resolved`.
-- **4 Interactive Recharts Visualizations** (`src/components/dashboard/DashboardCharts.jsx`):
-  1. **Sentiment Distribution** (Donut chart + Positive/Neutral/Negative summary cards).
-  2. **Review Volume Timeline** (Dual area chart comparing Total Reviews vs Negative spikes by date).
-  3. **Star Rating Breakdown** (1★–5★ vertical bar chart).
-  4. **Complaint Categories** (Horizontal bar chart of top 5 friction topics).
-- **Recent Incoming Reviews**: Shows the 4 newest reviews in scope. Clicking any review opens a **Quick Triage Modal** where you can change its status (`New`, `Triaged`, `In Progress`, `Resolved`), copy the review text, or jump directly to it in `/reviews`.
-- **Top Issue Clusters**: Displays high-friction recurring bug cards; clicking any card navigates to `/reviews?category=<topic>`.
-- **Tracked Applications Grid**: Shows each app's icon, store badge, mini sentiment ratio bar, average rating, review count, and **`View App Analytics`** button (`/apps?appId=...`).
+**File:** `frontend/src/pages/DashboardPage.jsx`
+- **Scope Filters:** Filter all KPIs and charts by **Application** (`All Applications` or a specific app) and **Time Window** (`Last 10 days`, `Last 30 days`, `Last 90 days`, `All time`), plus **`Reset`**.
+- **Critical Alert Banner:** Appears automatically when any threshold rule or auto-detected critical alert triggers without acknowledgement, linking to `/alerts`.
+- **4 KPI Cards:** `Total Reviews`, `Average Rating`, `Negative Reviews`, and `Detected Issues` (with resolved count).
+- **4 Recharts Visualizations (`DashboardCharts.jsx`):**
+  1. **Sentiment Distribution** (Donut chart + Positive/Neutral/Negative summary cards)
+  2. **Review Volume Timeline** (Total Reviews vs Negative Volume area chart)
+  3. **Star Rating Breakdown** (`1★–5★` vertical bar chart)
+  4. **Complaint Categories** (Top 5 friction domains bar chart)
+- **Recent Incoming Reviews & Top Issue Clusters:** Click any incoming review to open a **Quick Triage Modal**, or click any issue cluster card to open matching filtered reviews in `/reviews`.
 
 ---
 
 ### 3. Alerts & Threshold Rules (`/alerts`)
-**File:** `src/pages/AlertsPage.jsx`
-
-An automated watchlist engine that evaluates rules live against your current `localStorage` review dataset:
-- **Summary KPIs**: `Configured Rules`, `Triggered Alerts`, `Unacknowledged`, and `Healthy Monitors`.
-- **`New Alert Rule` Button**: Opens a modal form where you configure:
-  - **Rule Name** (e.g., *"Play Store 1-Star Surge Guard"*)
-  - **Target Scope** (`All Applications` or a specific app)
-  - **Severity** (`Critical`, `High`, `Medium`, `Low`)
-  - **Condition Metric**:
-    - `Crash Reports Count (≥)`
-    - `Billing Complaints Count (≥)`
-    - `Negative Sentiment % (≥)`
-    - `Average Rating Drops (≤)`
-  - **Threshold Value** & **Notification Channel**
-- **Evaluated Watchlist Monitors List**:
-  - Displays live status badges (`Triggered`, `Healthy`, `Paused`, `Acknowledged`) and exact current values vs thresholds.
-  - **`Acknowledge` / `Unacknowledge`**: Clears or restores the unread alert indicator in the TopNav and Sidebar.
-  - **`Inspect Reviews`**: Jumps straight to the matching app or negative reviews in `/reviews`.
-  - **`Pause` / `Enable`** & **Delete (`Trash` icon)**: Temporarily mute or permanently remove a rule.
+**File:** `frontend/src/pages/AlertsPage.jsx` · **Backend Engine:** `backend/src/services/alertGeneratorService.js`
+- **Automatic Alert Generation After Collection:**
+  - Whenever live reviews are scraped (`/api/collections/scrape`) or imported (`/api/collections`, `/api/reviews/bulk`), ReviewRadar analyzes the app's feedback automatically and raises two types of alerts without duplicates:
+    1. **Critical Health Spike (`critical_surge`):** Raised when critical thresholds trip (e.g., `>= 3` 1-star reviews, `>= 35%` negative sentiment, or average rating `<= 3.0★`).
+    2. **Quick-Fix App Function Hotspots (`function_hotspot`):** Groups urgent complaints by app module (*App Stability & Crashes*, *Login / Auth & Account Access*, *Payments & Billing*, *Speed, Lag & Battery*, *Cloud Sync & Offline*, *Core UI Navigation*, *Ad Frequency*) and highlights **what function needs quick fixing**, displaying an `Auto-Detected` badge, an **`Action Needed`** recommendation box, and an example review quote.
+- **No Duplicate Alerts Guarantee:** Uses deterministic sparse unique `dedupKey` indexes (`auto::critical::<appId>`, `auto::func::<appId>::<category>`, and `manual::<appId>::<metric>::<threshold>`). Repeated scrapes update existing alert counts in place cleanly, and duplicate manual rules return `409 Conflict`.
+- **Custom Rules (`New Alert Rule` Modal):** Create rules on `Crash Reports Count (≥)`, `Billing Complaints Count (≥)`, `Negative Sentiment % (≥)`, or `Average Rating Drops (≤)`, scoped to one app or all apps.
+- **Controls:** `Acknowledge` / `Unacknowledge`, `Inspect Reviews`, `Pause` / `Enable`, and `Delete`.
 
 ---
 
-### 4. App Portfolio & Benchmarking (`/apps`)
-**File:** `src/pages/AppsPage.jsx`
-
-Manage tracked mobile applications, benchmark competitors/products, and inspect per-app telemetry:
-- **Toolbar Controls**:
-  - **Search Input**: Filter by app name, category, or store.
-  - **Store Filter**: `All Stores`, `Google Play`, or `Apple App Store`.
-  - **Sort Selector**: `Highest Rating`, `Lowest Rating`, `Most Reviews`, or `Name (A-Z)`.
-  - **3 View Modes (Tabs)**:
-    1. **Grid View**: Rich app cards with edit (`Pencil`), delete (`Trash`), **`Open Analytics`**, and quick **`Reviews`** icon buttons.
-    2. **Table View**: Clean semantic table listing Store, Category, Avg Rating, Review Count, Version, and Actions.
-    3. **Compare View**: Toggle any tracked apps via pill chips to render a grouped bar chart comparing **Positive % / Neutral % / Negative %** side by side alongside rating and flagged-issue summaries.
-- **`Add Application` / `Edit Application` Modal**:
-  - Validates store URLs (`play.google.com` for Google Play, `apps.apple.com` for Apple App Store) and rejects duplicate URLs.
-  - Supports updating name, store, category, and current version.
-- **App Analytics Drilldown (`/apps?appId=<id>`)**:
-  - Opens when clicking **`Open Analytics`** on any app.
-  - Displays app-scoped KPIs, an **App Sentiment Breakdown** donut chart, a **Release Version Health** panel (showing review count, negative %, crash count, and avg rating per app version), and the latest reviews for that app.
+### 4. App Portfolio & Auto-Metadata Registration (`/apps`)
+**File:** `frontend/src/pages/AppsPage.jsx`
+- **Toolbar & 3 View Modes:** Search by name/category/store, filter by Store, sort by rating/reviews/name, and switch between **Grid**, **Table**, and **Compare** (select 2–4 apps to benchmark sentiment side-by-side).
+- **Zero-Effort `Register Application` Modal:**
+  - Users **only choose the Store (`Google Play` or `Apple App Store`) and paste the Store Listing URL**.
+  - A live preview panel calls `POST /api/apps/lookup` to automatically fetch **App Name**, **Current Version**, and **Category** right from the store. Even if you click **Register App** immediately, `POST /api/apps` fetches the metadata automatically before saving to MongoDB, while blocking duplicate URLs (`409 Conflict`).
+- **`Edit Application` Modal & App Analytics (`/apps?appId=<id>`):** Edit metadata manually anytime, or click **`Open Analytics`** to inspect app-scoped KPIs, sentiment donut, and **Release Version Health** per app build.
 
 ---
 
-### 5. Review Collection & CSV/JSON Import (`/collection`)
-**File:** `src/pages/CollectionPage.jsx`
-
-Populate and expand your workspace dataset using two dedicated tabs:
-
-#### Tab 1: `Simulate Pipeline`
-- **Pipeline Configuration Form**:
-  - Select **Target Application**, **Batch Size** (`+10`, `+25`, or `+50` new reviews), **Historical Window**, and **Sentiment / Rating Focus** (`Balanced Mix`, `Critical Only`, `Neutral`, `Satisfied`).
-- **Live Job Monitor**:
-  - Shows a multi-stage progress bar (`0% → 100%`), live counters (`Processed`, `Added to DB`, `Deduplicated`), and a **`Cancel Run`** button.
-  - Upon completion, newly generated and classified reviews (`generateSimulatedReviews`) are **appended to `localStorage`** and immediately appear across Dashboard, Explorer, Analysis, Alerts, and Reports.
-- **Ingestion History Table**: Logs every completed, cancelled, or imported batch with Job ID, source, count, status, and timestamp.
-
-#### Tab 2: `CSV / JSON Import`
-- **Upload or Paste**: Click **`Upload File`** to load a `.csv`, `.json`, or `.txt` file from disk, or paste CSV/JSON directly into the editor (pre-filled with a working CSV sample).
-- **Live Auto-Classification Preview**: As you edit or upload data, the right-hand panel previews the first 4 rows with automatically detected **Sentiment** (`positive`, `neutral`, `negative`) and **Topic** (`crashes`, `billing`, `sync`, `auth`, `performance`, `ads`, `feature_request`, `ui`).
-- **`Import & Auto-Classify`**: Parses every row, classifies it on device, assigns it to your chosen app, saves it to `localStorage`, and logs an entry in Ingestion History.
+### 5. Live Review Scraper & CSV/JSON Import (`/collection`)
+**File:** `frontend/src/pages/CollectionPage.jsx` · **Scraper Service:** `backend/src/services/scraperService.js`
+- **Tab 1 — `Store Scraper` (Live Store Ingestion):**
+  - **Target Registered App:** Pick any tracked Google Play or Apple App Store app.
+  - **Collection Mode:**
+    1. `Target Maximum Count` — Scrape up to a target review cap.
+    2. `Reviews From Last N Days` — Scrape recent reviews within the last `N` days (custom day input).
+    3. `All Retrievable Reviews` — Collect all accessible reviews up to store pagination limits.
+  - **Target Review Count:** Quick presets **`100 reviews`**, **`250 reviews`**, **`500 reviews`**, **`1,000 reviews`**, or **`Custom`**.
+  - **Rating Scope:** `All Star Ratings`, `Negative Only (1★–2★)`, `Neutral (3★)`, or `Positive (4★–5★)`.
+  - **Live Scraper Monitor & History:** Shows live progress, scanned count, newly inserted count, skipped duplicates, automatically generated alert count, and a persistent MongoDB Scraper History table.
+- **Tab 2 — `CSV / JSON Import`:**
+  - Upload `.csv`, `.json`, or `.txt` files (or paste raw text), verify the **Live Auto-Classification Preview** (`Sentiment` + `Topic`), and click **`Import & Auto-Classify`** to deduplicate into MongoDB and trigger auto-alert evaluation.
 
 ---
 
 ### 6. Review Explorer & Support Triage (`/reviews`)
-**File:** `src/pages/ReviewsPage.jsx`
-
-The central workspace for searching, filtering, triaging, and responding to customer feedback:
-- **Multi-Facet Filter Matrix**:
-  - Full-text search (title, body, author, app, version, `#tags`)
-  - Application, Store, Sort Order (`Newest`, `Oldest`, `Highest Rating`, `Lowest Rating`)
-  - Sentiment, Star Rating (`1–5`), Complaint Topic (`8` categories), Triage Status (`New`, `Triaged`, `In Progress`, `Resolved`), App Version, and Time Window.
-- **`Log Review` Modal**: Manually record feedback from beta testers or support tickets; sentiment and topic are auto-classified on save.
-- **Bulk Selection & Action Bar**:
-  - Use row checkboxes or the header Select-All checkbox to select multiple reviews.
-  - Bulk-update selected reviews to **`Mark Triaged`**, **`Mark In Progress`**, **`Mark Resolved`**, or **`Export Selected`** as a CSV file.
-- **Triage & Reply Modal** (opens when clicking any row or **`Triage`**):
-  - Inspect star rating, sentiment, topic, store badge, and full review text.
-  - Switch **Triage Status** (`New`, `Triaged`, `In Progress`, `Resolved`).
-  - Add custom **`#tags`** (press Enter to attach).
-  - **Support Reply Draft**: Click **`Generate Draft`** to auto-draft a context-aware response tailored to the user's name, app, version, rating, and complaint category. Edit freely, click **`Save Notes`**, or click **`Copy Reply Draft`** to copy to your clipboard.
-  - **Internal Engineering / QA Note**: Save Jira/Linear ticket references or release notes directly on the review record.
-- **Pagination Bar**: Switch between `5`, `10`, `20`, or `50` rows per page and navigate pages cleanly.
+**File:** `frontend/src/pages/ReviewsPage.jsx`
+- **10-Facet Filter Matrix:** Search text/author/tags, App, Store, Sort Order (`Newest`, `Oldest`, `Highest Rating`, `Lowest Rating`), Sentiment, Star Rating (`1–5`), Complaint Topic (`8` categories), Triage Status (`New`, `Triaged`, `In Progress`, `Resolved`), App Version, and Time Window.
+- **Bulk Selection Bar:** Select multiple rows to mark **`Triaged`**, **`In Progress`**, **`Resolved`**, or **`Export Selected`** as CSV.
+- **Triage & Reply Modal:** Switch status, attach `#tags`, save internal QA notes, and click **`Generate Draft`** (`generateReplyDraft()`) for a context-aware support response ready to copy.
+- **`Log Review` Modal:** Manually add beta/support feedback with auto-classification and duplicate checking.
 
 ---
 
 ### 7. Complaint Analysis & Feature Roadmap (`/analysis`)
-**File:** `src/pages/AnalysisPage.jsx`
-
-Turn scattered complaints into prioritized engineering work:
-- **Application Scope Filter**: View aggregated intelligence across all apps or isolate a single app.
-- **Primary Friction Driver Banner**: Dynamically highlights the highest-volume complaint category and links directly to matching reviews in `/reviews`.
-- **4 Summary KPIs**: `Negative Reviews`, `Active Domains`, `Top Friction Area`, and `Feature Requests`.
-- **Recurring Complaint Clusters Grid**: Curated bug clusters (e.g., *CSV Export Crash*, *Biometric FaceID Loop*, *Double Billed on Plan Upgrade*) with severity badges, weekly trends, customer quotes, and **`Inspect`** links.
-- **Complaint Category Breakdown Table**: All 8 friction domains sorted by volume, showing matching count, negative %, severity, and Explorer link.
-- **Version Regressions Panel**: Progress-bar breakdown of negative review percentage and crash counts per app build.
-- **Keyword Frequency Chart & Clickable Chips**: Horizontal bar chart of top extracted keywords plus clickable `#keyword` tags that search `/reviews` for that term.
-- **Interactive Feature Request Roadmap**:
-  - Upvote any customer feature request (`ThumbsUp` counter, persisted in `localStorage`).
-  - Click any status pill to cycle its roadmap stage (`Under Review` → `Planned` → `In Progress` → `Shipped`).
-  - Click **`+ Add Request`** to add a new feature opportunity with a supporting customer quote.
+**File:** `frontend/src/pages/AnalysisPage.jsx`
+- Surfaces the primary friction driver banner, dynamic recurring complaint clusters derived from live reviews, an **8-Domain Friction Breakdown**, a **Version Regressions** matrix per build, a clickable **Keyword Frequency** chart, and an interactive MongoDB-backed **Feature Request Roadmap** (upvote `+1`, cycle status `Under Review → Planned → In Progress → Shipped`, submit new feature requests).
 
 ---
 
 ### 8. Executive Reports & Sprint Briefs (`/reports`)
-**File:** `src/pages/ReportsPage.jsx`
-
-Compile and share executive summaries with stakeholders:
-- **Scope Filters**: Filter by **Application** and **Time Window** (`Last 10 days`, `Last 30 days`, `Last 90 days`, `All time`).
-- **5 Export Actions**:
-  1. **`Reviews CSV`**: Downloads RFC 4180 escaped rows of all reviews in scope (including triage status).
-  2. **`Summary CSV`**: Downloads an executive KPI summary table.
-  3. **`JSON`**: Downloads the filtered review dataset as formatted JSON.
-  4. **`Copy MD Brief`**: Copies a structured Markdown sprint brief (metrics, top friction categories, and priority clusters) ready to paste into Notion, Linear, GitHub, or Jira.
-  5. **`Print PDF`**: Triggers `window.print()` using a clean print stylesheet that hides navigation chrome and formats cards for PDF export.
+**File:** `frontend/src/pages/ReportsPage.jsx`
+- Scoped by Application and Time Window with 5 export options: **Reviews CSV** (RFC 4180 escaped), **Summary CSV**, **JSON**, **Copy MD Brief** (formatted Markdown for Jira/Linear/Notion), and **Print PDF** via print CSS.
 
 ---
 
 ### 9. Workspace Settings (`/settings`)
-**File:** `src/pages/SettingsPage.jsx`
-
-Configure local user preferences and manage demo state:
-- **Profile Identity**: Edit `Display Name`, `Email Address`, and `Avatar Initials` (reflected in TopNav).
-- **Appearance (Tri-State Switcher)**: Choose between **System Default** (follows OS preference live), **Light**, or **Dark**.
-- **Analytical Defaults**: Set default Dashboard time window, default application scope, and default Review Explorer page size.
-- **Reset Workspace Data**: Danger-zone card with confirmation modal to wipe modified `localStorage` keys and restore the original 3 apps, 110 seeded reviews, default alert rules, and roadmap items.
+**File:** `frontend/src/pages/SettingsPage.jsx`
+- Update Display Name, Email, Initials, Tri-State Appearance (`System Default`, `Light`, `Dark`), default Dashboard scope, and Explorer page size—all persisted in MongoDB—plus **`Reset Workspace Data`** (`POST /api/workspace/reset`) to clear tracked collections cleanly.
 
 ---
 
-## How It Works Under the Hood (Developer Guide)
+## How It Works Under the Hood (Developer & API Guide)
 
-### Data Persistence (`src/utils/storage.js`)
-All application state is stored in browser `localStorage` under versioned keys:
-- `reviewradar_apps_v1` — Tracked applications (`INITIAL_APPS` fallback)
-- `reviewradar_reviews_v1` — Review dataset including triage statuses, tags, notes, and reply drafts (`INITIAL_REVIEWS` fallback)
-- `reviewradar_collections_v1` — Ingestion & CSV import run history
-- `reviewradar_alerts_v1` — Watchlist threshold rules and acknowledgement flags
-- `reviewradar_features_v1` — Feature requests, upvote counts, and roadmap statuses
-- `reviewradar_settings_v1` — Profile identity and default filters
-- `reviewradar_theme_v1` — Theme override (`'light'` or `'dark'`; removed when set to `'system'`)
+### MongoDB Deduplication & Auto-Classification
+- **Review Classification (`backend/src/utils/classifier.js` & `frontend/src/utils/classifier.js`):** Classifies text into 8 domains (`crashes`, `billing`, `auth`, `sync`, `performance`, `ads`, `feature_request`, `ui`) and resolves sentiment (`positive`, `neutral`, `negative`).
+- **Duplicate Protection:**
+  - `Review.dedupKey` (`appId::normalizedTitle::normalizedContent`) guarantees no duplicate reviews enter MongoDB across scrapes or imports.
+  - `AlertRule.dedupKey` guarantees critical alerts and module quick-fix alerts update in place rather than duplicating rows.
 
-### On-Device NLP Classification & Reply Drafting (`src/utils/classifier.js`)
-- `classifyReviewText(text, rating)`: Matches review headlines and body text against weighted keyword dictionaries for 8 complaint categories (`crashes`, `billing`, `auth`, `sync`, `performance`, `ads`, `feature_request`, `ui`) and resolves sentiment from star rating + sentiment cues.
-- `generateSimulatedReviews({ app, count, ratingFilter })`: Produces realistic, classified review objects dated relative to the current day.
-- `generateReplyDraft(review, appName)`: Generates an editable customer support response tailored to the review's sentiment, category, rating, and app version.
-
-### Relative Date Anchoring (`src/utils/dates.js` & `src/utils/filters.js`)
-- `filterReviews` anchors relative presets (`10d`, `30d`, `90d`) to `getLatestReviewDate(reviews)` so built-in demo datasets and newly ingested reviews always render meaningful time-window slices regardless of the user's system calendar year.
+### REST API Endpoints (`/api`)
+| Endpoint | Methods | Purpose |
+| :--- | :--- | :--- |
+| `/api/health` | `GET` | API health and MongoDB connection state |
+| `/api/auth` | `GET /me`, `POST /register`, `/login`, `/logout` | First-visit registration, returning login, HTTP-only cookie session |
+| `/api/workspace` | `GET /`, `POST /reset` | Bootstrap workspace data from MongoDB or reset workspace collections |
+| `/api/apps` | `GET`, `POST /lookup`, `POST /`, `PATCH /:id`, `DELETE /:id` | Auto-fetch Play Store / App Store metadata from URL & portfolio CRUD |
+| `/api/reviews` | `GET`, `POST`, `POST /bulk`, `PATCH /bulk`, `PATCH /:id` | Deduplicated review CRUD, bulk triage, auto-alerts on bulk import |
+| `/api/collections` | `GET /`, `POST /`, `POST /scrape` | Live store scraping, CSV/JSON job logging, and automatic alert triggers |
+| `/api/alerts` | `GET`, `POST`, `PATCH /:id`, `DELETE /:id` | Non-duplicate manual rules & auto-detected alerts CRUD |
+| `/api/features` | `GET`, `POST`, `PATCH /:id` | Roadmap feature requests, upvotes, and status transitions |
+| `/api/settings` | `GET`, `PUT` | Profile details, tri-state theme, and default workspace filters |
 
 ---
 
-## Project Directory Structure
+## Project Directory Structure (MERN Monorepo)
 
 ```text
 ReviewRadar/
-├── index.html                          # HTML shell, Google Fonts, color-scheme meta & FOUC script
-├── package.json                        # Dependencies (React 19, Vite 8, Recharts, Lucide) & scripts
-├── postcss.config.js                   # PostCSS configuration
-├── tailwind.config.js                  # Tailwind v3 theme tokens (brand colors, fonts, shadows)
-├── vite.config.js                      # Vite bundler config
-└── src/
-    ├── main.jsx                        # React 19 root mount
-    ├── index.css                       # Global SaaS styles, dialog:modal rules, & print stylesheet
-    ├── app/
-    │   ├── App.jsx                     # Root provider wrapper (ThemeProvider + RouterProvider)
-    │   └── router.jsx                  # Route definitions (/, /dashboard, /alerts, /apps, etc.)
-    ├── hooks/
-    │   └── useTheme.jsx                # Tri-state System / Light / Dark theme provider & sync
-    ├── data/
-    │   ├── apps.js                     # 3 initial sample apps (FitPulse, CashFlow, ZenTask)
-    │   ├── complaints.js               # 8 complaint categories, 6 clusters, 5 features, keywords
-    │   └── reviews.js                  # 110 realistic seeded app store review records
-    ├── utils/
-    │   ├── analytics.js                # KPIs, charts, version health, & live alert rule evaluator
-    │   ├── classifier.js               # On-device NLP classifier, simulator, & reply drafter
-    │   ├── csv.js                      # RFC 4180 CSV, JSON, & Markdown brief exporters
-    │   ├── dates.js                    # Date formatting & dataset-anchored window helpers
-    │   ├── filters.js                  # Multi-criteria search, filter, & sort engine
-    │   └── storage.js                  # Browser localStorage CRUD & factory reset helpers
-    ├── components/
-    │   ├── common/
-    │   │   ├── Badge.jsx               # Semantic pill badges with optional status dots
-    │   │   ├── Button.jsx              # Accessible SaaS button variants & sizes
-    │   │   ├── CommandPalette.jsx      # Global Ctrl+K / Cmd+K quick command modal
-    │   │   ├── Dialog.jsx              # Native <dialog> modal with light-dismiss & Esc support
-    │   │   ├── EmptyState.jsx          # Zero-results fallback state
-    │   │   ├── StarRating.jsx          # 1–5 star indicator with numeric score
-    │   │   └── Toast.jsx               # Floating status notification banner
-    │   ├── dashboard/
-    │   │   ├── DashboardCharts.jsx     # 4 Recharts visualizations (Pie, Area, Bar, Horizontal Bar)
-    │   │   └── MetricCard.jsx          # KPI metric card with icon & trend pill
-    │   └── layout/
-    │       ├── AppLayout.jsx           # Persistent SaaS shell, Cmd+K listener, & reset modal
-    │       ├── Sidebar.jsx             # Collapsible navigation sidebar & dataset quota meter
-    │       └── TopNav.jsx              # Translucent top bar, alerts popover, & profile menu
-    └── pages/
-        ├── LandingPage.jsx             # Public SaaS marketing & interactive preview page (/)
-        ├── DashboardPage.jsx           # Overview KPIs, charts, & quick triage (/dashboard)
-        ├── AlertsPage.jsx              # Watchlist threshold rules & alert triage (/alerts)
-        ├── AppsPage.jsx                # App portfolio, compare view, & version health (/apps)
-        ├── CollectionPage.jsx          # Simulated ingestion & CSV/JSON importer (/collection)
-        ├── ReviewsPage.jsx             # Full triage inbox, bulk actions, & reply drafts (/reviews)
-        ├── AnalysisPage.jsx            # Clusters, version regressions, & feature roadmap (/analysis)
-        ├── ReportsPage.jsx             # CSV/JSON/Markdown exports & printable dossier (/reports)
-        └── SettingsPage.jsx            # Profile, tri-state theme, defaults, & reset (/settings)
+├── package.json                                               # Root monorepo scripts (install:all, dev:backend, dev:frontend, lint, build)
+├── README.md                                                  # Complete product & developer guide
+├── ReviewRadar_2.0_Project_Documentation_and_Improvements.pdf # Updated 8-page technical dossier & roadmap PDF
+│
+├── backend/                                                   # Node.js + Express + MongoDB (Mongoose) API
+│   ├── package.json
+│   ├── .env.example
+│   └── src/
+│       ├── server.js                                          # Connects MongoDB Atlas & starts Express server
+│       ├── app.js                                             # Express app, CORS (credentials: true), JSON & error handlers
+│       ├── config/db.js                                       # Mongoose connection + DNS SRV config
+│       ├── middleware/errorHandler.js                         # 404 & global JSON error handler
+│       ├── models/                                            # AlertRule, AppModel, CollectionJob, FeatureRequest, Review, Settings, User
+│       ├── controllers/                                       # auth, workspace, app, review, collection, alert, feature, settings
+│       ├── services/
+│       │   ├── scraperService.js                              # Store URL metadata lookup & Play Store / App Store live scrapers
+│       │   └── alertGeneratorService.js                       # Post-collection critical & function-hotspot auto-alert engine
+│       ├── routes/                                            # Modular routers mounted under /api
+│       └── utils/classifier.js                                # Server-side review category & sentiment classifier
+│
+└── frontend/                                                  # React 19 + Vite 8 + Tailwind CSS 3 Frontend
+    ├── index.html                                             # HTML entry, fonts, & FOUC prevention
+    ├── package.json
+    ├── vite.config.js                                         # Vite dev proxy (/api -> http://localhost:5000)
+    └── src/
+        ├── main.jsx & index.css                               # Root mount, design tokens, dialog & print styles
+        ├── api/                                               # client.js (credentials: 'include') & workspaceApi.js
+        ├── app/                                               # App.jsx & router.jsx (9 routes)
+        ├── hooks/                                             # useTheme.jsx & useWorkspace.jsx (100% MongoDB state)
+        ├── utils/                                             # analytics.js, classifier.js, csv.js, dates.js, filters.js
+        ├── components/                                        # auth/ (AuthModal), common/, dashboard/, layout/
+        └── pages/                                             # Landing, Dashboard, Alerts, Apps, Collection, Reviews, Analysis, Reports, Settings
 ```
 
 ---
 
-## Technology Stack
+## Technology Stack & Documentation PDF
 
-- **Frontend Framework**: [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/)
-- **Routing**: [React Router v7](https://reactrouter.com/)
-- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
-- **Data Visualization**: [Recharts](https://recharts.org/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Linting**: [Oxlint](https://oxc.rs/)
-- **Persistence & Export**: Browser `localStorage`, native `<dialog>` API, RFC 4180 CSV & Blob download engine
-
----
-
-## Demo Mode & Data Transparency
-
-- **Zero Backend Required**: All analytics, sentiment classification, alert evaluations, and exports run locally in the browser.
-- **No External Store Scraping**: Simulated ingestion generates deterministic sample reviews locally; custom data can be imported safely via the **CSV / JSON Import** tab.
-- **Instant Reset**: Use **Settings → Reset Demo Data** or the **Profile Menu → Reset Demo Data** action anytime to restore the original factory dataset.
+- **Frontend:** [React 19](https://react.dev/), [Vite 8](https://vitejs.dev/), [React Router v7](https://reactrouter.com/), [Tailwind CSS v3](https://tailwindcss.com/), [Recharts](https://recharts.org/), [Lucide React](https://lucide.dev/)
+- **Backend & Scraping:** [Node.js](https://nodejs.org/), [Express 4](https://expressjs.com/), [Mongoose 8](https://mongoosejs.com/), [MongoDB Atlas](https://www.mongodb.com/), [`google-play-scraper`](https://www.npmjs.com/package/google-play-scraper), Apple iTunes Lookup & Customer Reviews RSS/Web Extractor
+- **Quality & Export:** Oxlint, native `<dialog>` API, RFC 4180 CSV / Markdown / JSON exporters
+- **Technical Dossier PDF:** See [ReviewRadar_2.0_Project_Documentation_and_Improvements.pdf](./ReviewRadar_2.0_Project_Documentation_and_Improvements.pdf) for full architecture diagrams, schema breakdowns, and Tiers 1–3 improvement recommendations (including **Intelligent Select / AI Classification** upgrades).
